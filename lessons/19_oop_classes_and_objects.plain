@@ -1,0 +1,18 @@
+note: Lesson 19 - Classes and objects
+note: kind = class, make = new object, how to inside = method
+
+kind Dog
+    has name, age
+    has tricks as 0
+    how to bark
+        say my name + " says woof"
+    how to learn
+        change my tricks to my tricks + 1
+
+make Dog "Tommy", 3 and call it pet
+make Dog "Moti", 5 and call it other
+tell pet to bark
+tell other to bark
+tell pet to learn
+say pet's name + " is " + pet's age
+say "Tricks: " + pet's tricks

@@ -1,0 +1,11 @@
+note: Lesson 5 - Maths (operators)
+remember a as 17
+remember b as 5
+
+say "Add: " + (a + b)
+say "Subtract: " + (a - b)
+say "Multiply: " + (a * b)
+say "Divide: " + (a / b)
+say "Remainder: " + (a remainder b)
+say "In words: " + (a plus b times 2)
+say "Brackets first: " + ((a + b) * 2)

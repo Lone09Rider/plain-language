@@ -1,0 +1,9 @@
+note: uses the 'bill' package in the packages folder
+
+use bill, list
+
+remember prices as list of 100, 250, 50
+print_bill prices
+
+add_tax 200 and call it price
+say "One box with tax: " + price

@@ -1,0 +1,18 @@
+note: Lesson 14 - Working with text (strings)
+use text, list
+
+remember name as "Rani Lakshmi"
+say name in capitals
+say name in small letters
+say "Length: " + length of name
+
+remember line as "red,green,blue"
+remember colours as line split by ","
+say colours
+say colours joined with " and "
+
+note: reverse a word
+remember backwards as ""
+for each letter in "stop"
+    change backwards to letter + backwards
+say backwards

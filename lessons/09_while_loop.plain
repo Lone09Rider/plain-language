@@ -1,0 +1,10 @@
+note: Lesson 9 - While loop
+remember money as 100
+remember days as 0
+
+while money is at least 30
+    change money to money - 30
+    change days to days + 1
+
+say "Money lasted " + days + " days"
+say "Left: " + money

@@ -1,0 +1,11 @@
+note: your first Plain program
+
+ask "What is your name?" and call it name
+say "Hello " + name
+
+remember age as 20
+if age is at least 18
+    say "You can vote"
+
+repeat 3 times
+    say "Welcome"

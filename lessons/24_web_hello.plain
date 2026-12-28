@@ -1,0 +1,13 @@
+note: Lesson 24 - Your first web page. Press Ctrl+C to stop.
+use web
+
+remember clicks as 0
+
+page "Hello Web"
+    heading "Hello from Plain"
+    text "Button clicked " + clicks + " times"
+    input "Your name" and call it name
+    button "Greet me"
+        when clicked
+            change clicks to clicks + 1
+            say "Hello " + name

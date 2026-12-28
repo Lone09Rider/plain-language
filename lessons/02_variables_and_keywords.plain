@@ -1,0 +1,18 @@
+note: Lesson 2 - Variables and keywords
+
+note: a variable is a name that keeps a value
+remember name as "Asha"
+remember age as 20
+say name + " is " + age + " years old"
+
+note: change gives it a new value
+change age to age + 1
+say "Next year: " + age
+
+note: keywords are words Plain already uses. Do not use them as names.
+note: say ask remember change if otherwise choose when
+note: repeat count while for each stop skip
+note: how to give back kind has make tell my me
+note: use try fail with note and or not is yes no
+note: plus minus times divided by remainder between
+say "Variables done"

@@ -1,0 +1,6 @@
+note: Lesson 22 - Packages (modules)
+note: the words come from packages/greetings.plain
+use greetings
+
+namaste "Asha"
+goodbye "Asha"

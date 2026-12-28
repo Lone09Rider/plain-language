@@ -1,0 +1,27 @@
+note: Lesson 3 - Data types. Plain finds the type by itself.
+use list
+
+remember whole as 25
+remember decimal as 9.5
+remember word as "Plain"
+remember ready as yes
+remember fruits as list of "mango", "apple"
+remember prices as empty table
+put 40 for "apple" in prices
+
+say "Number: " + whole
+say "Decimal number: " + decimal
+say "Text: " + word
+say "Yes or no: " + ready
+say fruits
+say prices
+
+note: checking the type
+if whole is a number
+    say "whole is a number"
+if word is a text
+    say "word is a text"
+if fruits is a list
+    say "fruits is a list"
+if prices is a table
+    say "prices is a table"

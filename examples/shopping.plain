@@ -1,0 +1,20 @@
+note: a shopping list that is saved to a file
+
+use list, files, text
+
+remember shopping as empty list
+add "milk" to shopping
+add "bread" to shopping
+add "apples" to shopping
+remove "bread" from shopping
+sort shopping
+
+for each thing in shopping
+    say thing in capitals
+
+if shopping has "milk"
+    say "Don't forget the milk"
+
+save shopping to "shopping.txt"
+remember saved as lines of "shopping.txt"
+say "Saved " + length of saved + " things"

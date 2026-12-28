@@ -1,0 +1,9 @@
+note: Lesson 15 - The math package
+use math, list
+
+remember marks as list of 72, 88, 95, 60
+say "Total: " + total of marks
+say "Average: " + average of marks
+say "Largest: " + largest of marks
+say "Smallest: " + smallest of marks
+say "Dice: " + random number from 1 to 6

@@ -1,0 +1,15 @@
+note: Lesson 12 - Lists (arrays)
+use list
+
+remember fruits as list of "mango", "apple", "banana"
+add "guava" to fruits
+remove "apple" from fruits
+say fruits
+say "How many: " + length of fruits
+say "First: " + item number 1 of fruits
+sort fruits
+say fruits
+if fruits has "mango"
+    say "We have mango"
+for each fruit in fruits
+    say "I like " + fruit

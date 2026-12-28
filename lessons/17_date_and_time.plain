@@ -1,0 +1,9 @@
+note: Lesson 17 - Date and time
+use time
+
+say "Today is " + today
+say "The time is " + current time
+count n from 3 to 1
+    say n
+    wait 1 seconds
+say "Done"

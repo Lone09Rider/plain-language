@@ -1,0 +1,57 @@
+note: Chai Corner - a small cafe ordering web app
+note: run it with:  plain chai_corner.plain
+use web, list, files
+
+remember prices as empty table
+put 15 for "Masala Chai" in prices
+put 20 for "Ginger Chai" in prices
+put 30 for "Filter Coffee" in prices
+put 25 for "Samosa" in prices
+put 40 for "Veg Sandwich" in prices
+
+remember basket as empty table
+remember total as 0
+remember customer as ""
+remember orders as empty list
+
+page "Chai Corner"
+    heading "Chai Corner"
+    text "Fresh chai and hot snacks. Tap an item to add it."
+
+    heading "Menu"
+    for each item in prices
+        button item + " · ₹" + value for item in prices
+            when clicked
+                if basket has item
+                    put value for item in basket + 1 for item in basket
+                otherwise
+                    put 1 for item in basket
+                change total to total + value for item in prices
+
+    heading "Your basket"
+    if length of basket is 0
+        text "Your basket is empty."
+    otherwise
+        for each item in basket
+            text item + "  × " + value for item in basket
+        text "Total to pay: ₹" + total
+        input "Your name" and call it customer
+        button "Place order"
+            when clicked
+                if customer is ""
+                    say "Please type your name first."
+                otherwise
+                    add customer + " - ₹" + total to orders
+                    save orders to "orders.txt"
+                    say "Thank you " + customer + "! Your order is placed."
+                    change basket to empty table
+                    change total to 0
+                    change customer to ""
+        button "Clear basket"
+            when clicked
+                change basket to empty table
+                change total to 0
+
+    if length of orders is more than 0
+        heading "Orders today"
+        bullets orders

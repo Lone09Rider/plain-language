@@ -1,0 +1,21 @@
+note: Lesson 18 - Errors (try and catch)
+remember balance as 500
+
+how to withdraw amount
+    if amount is more than balance
+        fail with "Not enough money"
+    change balance to balance - amount
+    say "Took " + amount
+
+try
+    say 10 / 0
+if it fails
+    say "You cannot divide by zero"
+
+try
+    withdraw 200
+    withdraw 900
+if it fails and call it why
+    say "Problem: " + why
+
+say "Balance: " + balance

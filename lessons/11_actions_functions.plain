@@ -1,0 +1,20 @@
+note: Lesson 11 - Actions (functions)
+
+how to greet person
+    say "Hello " + person
+
+how to area width, height
+    give back width * height
+
+how to factorial n
+    if n is at most 1
+        give back 1
+    factorial n - 1 and call it smaller
+    give back n * smaller
+
+greet "Asha"
+greet "Ravi"
+area 4, 5 and call it room
+say "Area: " + room
+factorial 5 and call it answer
+say "Factorial of 5: " + answer

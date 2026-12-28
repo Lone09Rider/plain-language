@@ -1,0 +1,6 @@
+note: your own package
+how to namaste person
+    say "Namaste, " + person + "!"
+
+how to goodbye person
+    say "Goodbye, " + person + "."

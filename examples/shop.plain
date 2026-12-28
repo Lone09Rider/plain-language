@@ -1,0 +1,25 @@
+note: a small shop page
+
+use web, list
+
+remember sweets as list of "Ladoo", "Barfi", "Jalebi"
+remember basket as empty list
+
+page "My Shop"
+    heading "Welcome to my shop"
+    text "Fresh sweets every day"
+
+    for each sweet in sweets
+        button "Add " + sweet
+            when clicked
+                add sweet to basket
+
+    text "In your basket: " + basket
+
+    input "Your name" and call it name
+    button "Order now"
+        when clicked
+            if length of basket is 0
+                say "Your basket is empty"
+            otherwise
+                say "Thank you " + name + "! Your order: " + basket

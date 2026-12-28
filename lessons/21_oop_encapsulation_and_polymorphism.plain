@@ -1,0 +1,39 @@
+note: Lesson 21 - Encapsulation and polymorphism
+use list
+
+note: encapsulation - change the money only through actions
+kind Account
+    has owner
+    has money as 0
+    how to deposit amount
+        if amount is at most 0
+            fail with "Deposit must be more than 0"
+        change my money to my money + amount
+    how to balance
+        give back my money
+
+make Account "Asha" and call it account
+tell account to deposit 500
+tell account to balance and call it left
+say account's owner + " has " + left
+
+note: polymorphism - same word, different behaviour
+kind Shape
+    how to draw
+        say "a shape"
+
+kind Circle is a Shape
+    how to draw
+        say "a circle"
+
+kind Square is a Shape
+    how to draw
+        say "a square"
+
+remember shapes as empty list
+make Circle and call it c
+make Square and call it s
+add c to shapes
+add s to shapes
+for each shape in shapes
+    tell shape to draw

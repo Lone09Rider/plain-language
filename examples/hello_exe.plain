@@ -1,0 +1,8 @@
+note: a program the compiler can build
+remember price as 250
+remember count as 3
+say "Total: " + price * count
+if price * count is more than 500
+    say "That is a big order"
+otherwise
+    say "That is a small order"

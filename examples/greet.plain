@@ -1,0 +1,7 @@
+note: teach the computer a new word, then use it
+
+how to greet someone
+    say "Good morning, " + someone
+
+greet "Asha"
+greet "Ravi"

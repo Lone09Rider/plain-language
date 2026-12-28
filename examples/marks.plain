@@ -1,0 +1,19 @@
+note: add up marks and give a result
+
+remember total as 0
+remember subject as 1
+
+repeat 3 times
+    ask "Marks in subject " + subject + "?" and call it marks
+    change total to total + marks
+    change subject to subject + 1
+
+remember average as total divided by 3
+say "Your average is " + average
+
+if average is at least 75
+    say "Excellent"
+otherwise if average is at least 40
+    say "You passed"
+otherwise
+    say "Try again"

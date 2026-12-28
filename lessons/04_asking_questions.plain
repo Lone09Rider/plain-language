@@ -1,0 +1,5 @@
+note: Lesson 4 - Input from the person
+ask "What is your name?" and call it name
+ask "How old are you?" and call it age
+say "Hello " + name
+say "In five years you will be " + (age + 5)

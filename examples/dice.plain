@@ -1,0 +1,10 @@
+note: a little game with numbers and time
+
+use math, time
+
+remember roll as random number from 1 to 6
+say "Rolling..."
+wait 1 second
+say "You got " + roll
+
+say "Today is " + today

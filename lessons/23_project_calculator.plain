@@ -1,0 +1,26 @@
+note: Lesson 23 - Small project: calculator
+how to calculate a, sign, b
+    choose sign
+        when "+"
+            give back a + b
+        when "-"
+            give back a - b
+        when "*"
+            give back a * b
+        when "/"
+            give back a / b
+        otherwise
+            fail with "I do not know the sign " + sign
+
+while yes
+    ask "First number (or stop)?" and call it a
+    if a is "stop"
+        stop
+    ask "Sign (+ - * /)?" and call it sign
+    ask "Second number?" and call it b
+    try
+        calculate a, sign, b and call it result
+        say "Answer: " + result
+    if it fails and call it why
+        say why
+say "Bye"

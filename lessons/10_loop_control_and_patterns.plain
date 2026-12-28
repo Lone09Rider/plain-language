@@ -1,0 +1,19 @@
+note: Lesson 10 - stop, skip and loops inside loops
+use list
+count i from 1 to 10
+    if i is 3
+        skip
+    if i is 7
+        stop
+    say i
+
+note: star pattern
+count row from 1 to 5
+    remember stars as ""
+    count column from 1 to row
+        change stars to stars + "*"
+    say stars
+
+note: for each letter
+for each letter in "CODE"
+    say letter

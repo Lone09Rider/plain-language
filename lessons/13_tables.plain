@@ -1,0 +1,15 @@
+note: Lesson 13 - Tables (dictionaries)
+use list
+
+remember prices as empty table
+put 40 for "apple" in prices
+put 10 for "banana" in prices
+put 45 for "apple" in prices
+say prices
+say "Apple costs " + value for "apple" in prices
+remove "banana" from prices
+
+put 60 for "mango" in prices
+for each fruit in prices
+    say fruit + " costs " + value for fruit in prices
+say keys of prices

@@ -1,0 +1,16 @@
+note: a package for shop bills
+use math, list
+
+remember tax_percent as 5
+
+how to add_tax amount
+    give back amount + amount * tax_percent / 100
+
+how to print_bill prices
+    total_with_tax prices and call it total
+    say "To pay: " + total
+
+how to total_with_tax prices
+    remember sum as total of prices
+    add_tax sum and call it result
+    give back result

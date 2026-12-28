@@ -1,0 +1,24 @@
+note: Lesson 20 - Inheritance
+
+kind Animal
+    has name
+    has legs as 4
+    how to speak
+        say my name + " makes a sound"
+    how to walk
+        say my name + " walks on " + my legs + " legs"
+
+kind Dog is an Animal
+    how to speak
+        tell parent to speak
+        say my name + " says woof"
+
+kind Bird is an Animal
+    has colour as "green"
+
+make Dog "Tommy" and call it dog
+make Bird "Mithu", 2 and call it bird
+tell dog to speak
+tell bird to speak
+tell dog to walk
+tell bird to walk

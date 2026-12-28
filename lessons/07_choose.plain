@@ -1,0 +1,10 @@
+note: Lesson 7 - Choose (like switch)
+ask "Pick 1, 2 or 3" and call it pick
+
+choose pick
+    when 1
+        say "Tea"
+    when 2, 3
+        say "Coffee"
+    otherwise
+        say "Water"

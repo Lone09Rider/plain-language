@@ -1,0 +1,11 @@
+tools/
+.claude/
+__pycache__/
+*.pyc
+*.exe
+!native/plain.exe
+*.obj
+*.o
+shopping.txt
+orders.txt
+master-plan.html

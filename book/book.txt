@@ -1,0 +1,1435 @@
+= How to use this book
+This book teaches **Plain**, a small programming language written in simple English. It starts from nothing. You do not need to have written a program before.
+
+Read the chapters in order. Each one has:
+
+- what you will learn
+- a short explanation
+- **code** you can type, followed by **what it shows**
+- common mistakes
+- **exercises**, with answers at the back of the book
+
+Every example with a result under it was run when this book was made, so the result you see is the real one.
+
+> The best way to learn is to type each example yourself, run it, then change something and run it again.
+
+= Chapter 1. Your first program
+@ Set up your computer, write a file and run it.
+
+## What is a program?
+A program is a list of instructions for the computer. The computer reads them from top to bottom and does each one. In Plain, every instruction is a line of simple English.
+
+## What you need
+1. A Windows computer with an Intel or AMD 64-bit processor.
+2. The **Plain folder**, which has the file `install.cmd` in it.
+3. A text editor. Notepad is enough.
+
+You do **not** need Python or anything else.
+
+## Install Plain (once)
+Open the Plain folder, click in the address bar at the top, type `cmd` and press Enter. A black window opens. Type:
+
+```shell
+.\install.cmd
+```
+
+Then **close that window**. Windows that were already open do not learn about new commands.
+
+## Make your own folder
+Make a folder for your programs, for example `Plain Codes` on the Desktop. Make a file in it called `first.plain` and type this:
+
+```plain
+say "Hello!"
+say "I am learning Plain."
+```
+
+> In Notepad, choose "All files" when you save, so the name does not become `first.plain.txt`.
+
+## Run it
+Open your folder, type `cmd` in the address bar, press Enter and type:
+
+```shell
+plain first.plain
+```
+
+Every program in this book is run the same way: save it, then type `plain` and its name.
+
+> If it says `plain` is not recognized, the window was opened before you installed. Close it and open a new one. In an editor such as VS Code, close the whole editor and open it again.
+
+## Notes
+A line that starts with `note` is for people. The computer skips it.
+
+```plain
+note: this program greets the reader
+say "Welcome"
+```
+
+## When something is wrong
+Plain tells you the line number and what is wrong, in ordinary words.
+
+```plain error
+say "One"
+sya "Two"
+```
+
+## Exercise
+? Write a program that says your name and your city on two lines.
+```plain
+say "Asha"
+say "Pune"
+```
+
+= Chapter 2. Values: text, numbers, yes and no
+@ Know the three basic kinds of value and how to show them.
+
+## Text
+Text goes inside double quotes. Anything inside the quotes is shown exactly.
+
+## Numbers
+Numbers are written without quotes. They can be whole (`7`) or have a decimal point (`2.5`).
+
+## Yes and no
+`yes` and `no` are values too. A comparison gives back one of them.
+
+```plain
+say "Seven"
+say 7
+say "2 + 3"
+say 2 + 3
+say 4 is more than 9
+say yes
+```
+
+Notice the difference: `"2 + 3"` in quotes is just text, while `2 + 3` is worked out.
+
+## Exercise
+? Say the number of minutes in one day. Let the computer do the multiplying.
+```plain
+say 24 * 60
+```
+
+= Chapter 3. Remembering things
+@ Keep a value under a name and change it later.
+
+## remember and change
+`remember` makes a new name. `change` gives an existing name a new value.
+
+```plain
+remember age as 20
+say age
+change age to age + 1
+say "Next year: " + age
+```
+
+A name may use letters, digits and `_`, and must not start with a digit. Use names that say what they hold: `price` is better than `p`.
+
+## Common mistakes
+Using a name before you remember it:
+
+```plain error
+say score
+```
+
+Using `change` on a name that does not exist:
+
+```plain error
+change total to 5
+```
+
+## Exercise
+? Remember a price of 120 and a quantity of 3. Say the total.
+```plain
+remember price as 120
+remember quantity as 3
+say "Total: " + price * quantity
+```
+
+= Chapter 4. Asking questions
+@ Get an answer from the person using your program.
+
+## ask ... and call it
+`ask` shows a question, waits for an answer and keeps it under the name you choose.
+
+```plain answers=Asha|16
+ask "What is your name?" and call it name
+ask "How old are you?" and call it age
+say "Hello " + name
+say "In five years you will be " + (age + 5)
+```
+
+If the answer looks like a number, Plain treats it as a number, so you can do maths with it at once. Anything else stays text.
+
+> Notice the brackets in `(age + 5)`. Text is joined from left to right, so **without** brackets the age and the 5 are stuck onto the text one after the other. Put brackets around any sum you join to text.
+
+```plain answers=16
+ask "Age?" and call it age
+say "Joined: " + age + 5
+say "Added first: " + (age + 5)
+```
+
+## Exercise
+? Ask for two numbers and say their sum.
+```plain answers=4|9
+ask "First number?" and call it a
+ask "Second number?" and call it b
+say "Sum: " + (a + b)
+```
+
+= Chapter 5. Doing maths
+@ Add, subtract, multiply, divide and find the remainder.
+
+## The signs
+| Sign | Words | Meaning |
+| `+` | `plus` | add, or join text |
+| `-` | `minus` | subtract |
+| `*` | `times` | multiply |
+| `/` | `divided by` | divide |
+| | `remainder` | what is left over after dividing |
+
+```plain
+say 10 + 3
+say 10 minus 3
+say 10 times 3
+say 10 divided by 4
+say 10 remainder 3
+```
+
+## Order
+`*`, `/` and `remainder` are done before `+` and `-`. Brackets are done first.
+
+```plain
+say 2 + 3 * 4
+say (2 + 3) * 4
+```
+
+> `remainder` is how you find even numbers: a number is even when `n remainder 2 is 0`.
+
+## Common mistakes
+```plain error
+say 5 / 0
+```
+
+## Exercise
+? 17 sweets are shared among 5 children. Say how many are left over.
+```plain
+say 17 remainder 5
+```
+
+= Chapter 6. Making decisions
+@ Run some lines only when something is true.
+
+## if and otherwise
+The lines under `if` are **pushed in by 4 spaces**. They run only when the test is true.
+
+```plain answers=15
+ask "Your age?" and call it age
+if age is at least 18
+    say "You can vote."
+otherwise
+    say "Not yet. Wait " + (18 - age) + " years."
+```
+
+## otherwise if
+Use it when there are more than two choices. Plain picks the first one that is true.
+
+```plain
+remember marks as 68
+if marks is at least 75
+    say "Excellent"
+otherwise if marks is at least 40
+    say "You passed"
+otherwise
+    say "Try again"
+```
+
+## The ways to compare
+| You write | True when |
+| `a is b` | they are the same |
+| `a is not b` | they are different |
+| `a is more than b` | a is bigger |
+| `a is less than b` | a is smaller |
+| `a is at least b` | a is bigger or the same |
+| `a is at most b` | a is smaller or the same |
+| `a is between b and c` | a is from b to c, both included |
+| `a is not between b and c` | a is outside that range |
+
+## and, or, not
+```plain
+remember age as 15
+remember has_ticket as yes
+if age is between 13 and 19 and has_ticket
+    say "Welcome to the teen show"
+if not has_ticket or age is less than 5
+    say "Sorry"
+otherwise
+    say "Enjoy"
+```
+
+## choose and when
+When you compare **one value** with many possibilities, `choose` is shorter than many `otherwise if` lines.
+
+```plain answers=2
+ask "Pick 1, 2 or 3" and call it pick
+choose pick
+    when 1
+        say "Tea"
+    when 2, 3
+        say "Coffee"
+    otherwise
+        say "Water"
+```
+
+## Asking what kind of value it is
+`is a number`, `is a text`, `is a list` and `is a table` tell you what you have. This is useful for checking answers.
+
+```plain answers=ten
+ask "Type a number" and call it n
+if n is a number
+    say "Double is " + n * 2
+otherwise
+    say n + " is not a number"
+```
+
+## Common mistakes
+Forgetting to push the lines in:
+
+```plain error
+if 1 is 1
+say "hello"
+```
+
+## Exercise
+? Ask for a number and say whether it is even or odd.
+```plain answers=7
+ask "Number?" and call it n
+if n remainder 2 is 0
+    say "even"
+otherwise
+    say "odd"
+```
+
+? Ask for a day number from 1 to 7 and say "Holiday" for 6 and 7, else "Work day".
+```plain answers=6
+ask "Day number?" and call it day
+choose day
+    when 6, 7
+        say "Holiday"
+    otherwise
+        say "Work day"
+```
+
+= Chapter 7. Loops
+@ Do the same lines many times.
+
+## repeat
+Use `repeat` when you know how many times.
+
+```plain
+repeat 3 times
+    say "Jai ho"
+```
+
+## count
+`count` is like `repeat`, but it also tells you which number you are on.
+
+```plain
+count i from 1 to 5
+    say "5 x " + i + " = " + 5 * i
+```
+
+It can jump with `by`, and it counts **down** when the first number is bigger.
+
+```plain
+count n from 10 to 2 by 4
+    say n
+count n from 3 to 1
+    say n
+say "Go!"
+```
+
+## while
+`while` repeats **as long as** a test stays true. Something inside must change, or the loop never ends. If that happens, press Ctrl+C.
+
+```plain
+remember money as 100
+remember days as 0
+while money is at least 30
+    change money to money - 30
+    change days to days + 1
+say "Lasted " + days + " days, " + money + " left"
+```
+
+## stop and skip
+`stop` leaves the loop. `skip` jumps to the next round.
+
+```plain
+count i from 1 to 10
+    if i is 3
+        skip
+    if i is 6
+        stop
+    say i
+```
+
+## Loop inside a loop
+Each extra loop is pushed in 4 more spaces.
+
+```plain
+count row from 1 to 3
+    remember line as ""
+    count column from 1 to row
+        change line to line + "*"
+    say line
+```
+
+## Keep asking until the answer is good
+```plain answers=abc|200|25
+remember age as "none"
+while not age is a number
+    ask "Age?" and call it age
+    if age is a number
+        if age is more than 120
+            say "That is too old."
+            change age to "none"
+say "Saved: " + age
+```
+
+## Exercise
+? Add all the numbers from 1 to 100.
+```plain
+remember total as 0
+count i from 1 to 100
+    change total to total + i
+say total
+```
+
+? Say every number from 1 to 20 that divides by both 2 and 3.
+```plain
+count i from 1 to 20
+    if i remainder 2 is 0 and i remainder 3 is 0
+        say i
+```
+
+= Chapter 8. Actions: teaching new words
+@ Group lines under a name and use them again and again.
+
+## how to
+In other languages these are called functions. In Plain you **teach** a new word.
+
+```plain
+how to greet person
+    say "Hello " + person
+    say "Nice to see you."
+
+greet "Asha"
+greet "Ravi"
+```
+
+`how to` must start at the left edge. Values are separated by commas.
+
+```plain
+how to introduce name, city
+    say name + " is from " + city
+
+introduce "Meena", "Jaipur"
+```
+
+## give back
+`give back` returns an answer. Catch it with `and call it`.
+
+```plain
+how to area width, height
+    give back width * height
+
+area 4, 5 and call it room
+say "Area: " + room
+```
+
+## Names inside an action
+Names made inside an action stay inside it. The action can read outside names, and `change` updates them.
+
+```plain
+remember score as 0
+
+how to win points
+    change score to score + points
+
+win 10
+win 5
+say score
+```
+
+## An action may use itself
+```plain
+how to factorial n
+    if n is at most 1
+        give back 1
+    factorial n - 1 and call it smaller
+    give back n * smaller
+
+factorial 5 and call it answer
+say answer
+```
+
+## Exercise
+? Teach a word `bigger a, b` that gives back the larger number.
+```plain
+how to bigger a, b
+    if a is more than b
+        give back a
+    give back b
+
+bigger 8, 12 and call it top
+say top
+```
+
+= Chapter 9. Lists
+@ Keep many values in order under one name.
+
+Lists come from a package, so write `use list` at the very top.
+
+## Making and changing a list
+```plain
+use list
+
+remember fruits as list of "mango", "apple", "banana"
+add "guava" to fruits
+remove "apple" from fruits
+say fruits
+say length of fruits
+say item number 1 of fruits
+sort fruits
+say fruits
+```
+
+Items are numbered from **1**. `empty list` makes a list with nothing in it.
+
+## for each
+`for each` visits every item. `stop` and `skip` work here too.
+
+```plain
+use list
+
+remember prices as list of 40, 15, 90
+remember bill as 0
+for each price in prices
+    change bill to bill + price
+say "Bill: " + bill
+```
+
+## Is it there?
+```plain
+use list
+
+remember guests as list of "Asha", "Ravi"
+if guests has "Ravi"
+    say "Ravi is invited"
+```
+
+## Common mistakes
+```plain error
+use list
+
+remember a as list of 1, 2
+say item number 5 of a
+```
+
+## Exercise
+? Ask for three names, keep them in a list, then say them sorted.
+```plain answers=Zoya|Amit|Meera
+use list
+
+remember names as empty list
+repeat 3 times
+    ask "Name?" and call it name
+    add name to names
+sort names
+say names
+```
+
+= Chapter 10. Tables
+@ Look up a value by its name.
+
+A **table** keeps pairs: a key and the value that belongs to it, like a price list. Tables also come from `use list`.
+
+```plain
+use list
+
+remember prices as empty table
+put 40 for "apple" in prices
+put 10 for "banana" in prices
+say prices
+say value for "apple" in prices
+put 45 for "apple" in prices
+say value for "apple" in prices
+```
+
+## Going through a table
+`for each` over a table gives you each key. `keys of` gives all keys as a list.
+
+```plain
+use list
+
+remember marks as empty table
+put 81 for "Asha" in marks
+put 67 for "Ravi" in marks
+for each name in marks
+    say name + " scored " + value for name in marks
+say keys of marks
+say length of marks
+```
+
+## Checking and removing
+```plain
+use list
+
+remember phone as empty table
+put 12345 for "Home" in phone
+if phone has "Home"
+    say "Found: " + value for "Home" in phone
+remove "Home" from phone
+say phone has "Home"
+```
+
+## Exercise
+? Count how often each letter appears in the word "banana".
+```plain
+use list
+
+remember seen as empty table
+for each letter in "banana"
+    if seen has letter
+        put value for letter in seen + 1 for letter in seen
+    otherwise
+        put 1 for letter in seen
+say seen
+```
+
+= Chapter 11. Working with text
+@ Change, split, join and measure text.
+
+Write `use text` at the top.
+
+```plain
+use text
+
+remember name as "Rani Lakshmi"
+say name in capitals
+say name in small letters
+say length of name
+```
+
+## Split and join
+```plain
+use text, list
+
+remember line as "red,green,blue"
+remember colours as line split by ","
+say item number 2 of colours
+say colours joined with " and "
+```
+
+## Letter by letter
+```plain
+use list
+
+remember word as "stop"
+remember backwards as ""
+for each letter in word
+    change backwards to letter + backwards
+say backwards
+```
+
+## Exercise
+? Ask for a word and say if it reads the same backwards.
+```plain answers=level
+use list
+
+ask "Word?" and call it word
+remember backwards as ""
+for each letter in word
+    change backwards to letter + backwards
+if word is backwards
+    say "Same both ways"
+otherwise
+    say "Not the same"
+```
+
+= Chapter 12. The math package
+@ Totals, averages, biggest, smallest and random numbers.
+
+Write `use math` at the top.
+
+```plain
+use math, list
+
+remember marks as list of 72, 88, 95, 60
+say total of marks
+say average of marks
+say largest of marks
+say smallest of marks
+say average of marks rounded
+```
+
+## Random numbers
+`random number from 1 to 6` is like rolling a dice. Your result will change each time.
+
+```plain
+use math
+
+remember dice as random number from 1 to 6
+say "You rolled " + dice
+```
+
+## A guessing game
+```plain answers=5|2|4 seed=4
+use math
+
+remember secret as random number from 1 to 10
+remember tries as 0
+while yes
+    ask "Guess (1 to 10)?" and call it guess
+    change tries to tries + 1
+    if guess is secret
+        say "Right, in " + tries + " tries!"
+        stop
+    otherwise if guess is less than secret
+        say "Higher"
+    otherwise
+        say "Lower"
+```
+
+## Exercise
+? Roll a dice 5 times and say the total.
+```plain seed=1
+use math
+
+remember total as 0
+repeat 5 times
+    change total to total + random number from 1 to 6
+say total
+```
+
+= Chapter 13. Files
+@ Save information so it is still there next time.
+
+Write `use files` at the top. Files are kept in the same folder as your program.
+
+```plain
+use files, list
+
+remember shopping as list of "milk", "bread"
+save shopping to "shopping.txt"
+if "shopping.txt" exists
+    say "Saved"
+remember back as lines of "shopping.txt"
+say back
+say length of back
+```
+
+`lines of` gives a list, one item per line. `contents of` gives the whole file as one text. `save` replaces what the file had.
+
+## A counter that remembers
+Run this program several times and the number keeps growing. Here is the first run.
+
+```plain
+use files, list
+
+remember visits as 0
+if "visits.txt" exists
+    change visits to item number 1 of lines of "visits.txt"
+change visits to visits + 1
+save visits to "visits.txt"
+say "Visit number " + visits
+```
+
+## Exercise
+? Save a line of text to a file and read it back.
+```plain
+use files
+
+save "Practice every day" to "tip.txt"
+say contents of "tip.txt"
+```
+
+= Chapter 14. Time
+@ Wait, and find today's date and the time.
+
+Write `use time` at the top. Your date and time will be your own.
+
+```plain
+use time
+
+say "Today is " + today
+say "The time is " + current time
+say "Wait for it..."
+wait 1 seconds
+say "Done"
+```
+
+## Exercise
+? Count down from 3, one second apart.
+```plain
+use time
+
+count n from 3 to 1
+    say n
+    wait 1 second
+say "Lift off"
+```
+
+= Chapter 15. When things go wrong
+@ Keep a program running when a problem happens, and report your own problems.
+
+## try and if it fails
+Lines under `try` are attempted. If one of them has a problem, Plain jumps to `if it fails`.
+
+```plain
+try
+    say 10 / 0
+if it fails
+    say "You cannot do that"
+say "The program goes on"
+```
+
+## Knowing what went wrong
+```plain
+use list
+
+try
+    remember a as list of 1, 2
+    say item number 9 of a
+if it fails and call it problem
+    say "Problem: " + problem
+```
+
+## fail with
+Your own actions can report a problem with `fail with`.
+
+```plain
+remember balance as 500
+
+how to withdraw amount
+    if amount is more than balance
+        fail with "Not enough money"
+    change balance to balance - amount
+
+try
+    withdraw 200
+    withdraw 900
+if it fails and call it why
+    say why
+say "Balance: " + balance
+```
+
+If nothing catches it, the program stops and shows your message:
+
+```plain error
+fail with "The lamp is missing"
+```
+
+## Exercise
+? Ask for two numbers and divide them. If it cannot be done, say "Cannot divide".
+```plain answers=8|0
+ask "First?" and call it a
+ask "Second?" and call it b
+try
+    say a / b
+if it fails
+    say "Cannot divide"
+```
+
+= Chapter 16. Objects: kinds of things
+@ Describe your own kind of thing, with its parts and what it can do.
+
+This is called **object-oriented programming** (OOP). Think of a form and the filled copies of it.
+
+| Plain word | Usual OOP word | Meaning |
+| `kind` | class | the description, such as "a Dog" |
+| `make` | create an object | one particular dog |
+| `has` | field, attribute | a part each thing has |
+| `how to` inside a kind | method | something the thing can do |
+| `tell ... to ...` | method call | ask a thing to do it |
+| `my`, `me` | self, this | the thing that is acting |
+| `is a` (under kind) | inheritance | a kind built on another kind |
+
+## A first kind
+```plain
+kind Dog
+    has name, age
+    how to bark
+        say my name + " says woof"
+
+make Dog "Tommy", 3 and call it pet
+make Dog "Moti", 5 and call it other
+tell pet to bark
+tell other to bark
+say pet's age
+```
+
+`kind` starts at the left edge. Its `has` and `how to` lines are pushed in. When you `make` a thing, give the values in the order of the `has` lines. Read a part with `'s`.
+
+## Parts with a starting value
+`has money as 0` means every new thing starts with 0, so you need not give it. You may still give one, after the needed values.
+
+```plain
+kind Account
+    has owner
+    has money as 0
+    how to deposit amount
+        if amount is at most 0
+            fail with "Deposit must be more than 0"
+        change my money to my money + amount
+    how to withdraw amount
+        if amount is more than my money
+            fail with "Not enough money"
+        change my money to my money - amount
+    how to balance
+        give back my money
+
+make Account "Asha" and call it account
+tell account to deposit 500
+tell account to withdraw 120
+tell account to balance and call it left
+say account's owner + " has " + left
+say account
+```
+
+## Changing a part from outside
+```plain
+kind Car
+    has colour
+    has speed as 0
+
+make Car "red" and call it car
+change car's colour to "blue"
+change car's speed to car's speed + 40
+say car
+```
+
+## A thing is shared
+If two names point to the same thing, a change through one is seen through the other. (Lists are different: `remember` makes a copy of a list.)
+
+```plain
+kind Box
+    has value
+
+make Box 1 and call it a
+remember b as a
+change b's value to 2
+say a's value
+```
+
+## Lists of things
+```plain
+use list
+
+kind Student
+    has name, marks
+    how to report
+        say my name + ": " + my marks
+
+remember class as empty list
+make Student "Asha", 88 and call it s
+add s to class
+make Student "Ravi", 74 and call it s
+add s to class
+for each student in class
+    tell student to report
+```
+
+## Things inside things
+A part may itself be a thing. Follow it with another `'s`.
+
+```plain
+kind Address
+    has city
+
+kind Person
+    has name, home
+
+make Address "Indore" and call it house
+make Person "Kiran", house and call it kiran
+say kiran's home's city
+change kiran's home's city to "Bhopal"
+say house's city
+```
+
+## Using other actions of the same thing
+`me` is the thing itself, so `tell me to ...` runs another of its actions.
+
+```plain
+kind Robot
+    has name
+    how to beep
+        say "beep"
+    how to greet
+        tell me to beep
+        say "I am " + my name
+        tell me to beep
+
+make Robot "R2" and call it robot
+tell robot to greet
+```
+
+## Common mistakes
+```plain error
+kind Cat
+    has name
+
+make Cat and call it c
+```
+
+```plain error
+kind Cat
+    has name
+
+make Cat "Billi" and call it c
+tell c to fly
+```
+
+## Exercise
+? Make a kind `Rectangle` with width and height, and actions that give back the area and the border length.
+```plain
+kind Rectangle
+    has width, height
+    how to area
+        give back my width * my height
+    how to border
+        give back 2 * (my width + my height)
+
+make Rectangle 4, 6 and call it r
+tell r to area and call it a
+tell r to border and call it b
+say a
+say b
+```
+
+= Chapter 17. Families of kinds
+@ Build a new kind on top of another one.
+
+## is a
+`kind Dog is an Animal` gives Dog everything an Animal has and can do. You then add what is special.
+
+```plain
+kind Animal
+    has name
+    has legs as 4
+    how to speak
+        say my name + " makes a sound"
+    how to walk
+        say my name + " walks on " + my legs + " legs"
+
+kind Dog is an Animal
+    how to speak
+        say my name + " says woof"
+
+kind Bird is an Animal
+    has colour as "green"
+
+make Dog "Tommy" and call it dog
+make Bird "Mithu", 2 and call it bird
+tell dog to speak
+tell bird to speak
+tell dog to walk
+tell bird to walk
+```
+
+Dog has its **own** `speak`, which replaces the Animal one. Bird has none, so it uses the Animal one.
+
+## tell parent
+Inside a kind, `tell parent to ...` runs the parent's version, so you can add to it instead of replacing it.
+
+```plain
+kind Worker
+    has name
+    how to describe
+        say "Name: " + my name
+
+kind Manager is a Worker
+    has team
+    how to describe
+        tell parent to describe
+        say "Team of " + my team
+
+make Manager "Neha", 6 and call it boss
+tell boss to describe
+```
+
+## One word, many behaviours
+You can tell different things the same word, and each answers in its own way. This is called **polymorphism**.
+
+```plain
+use list
+
+kind Shape
+    how to name_it
+        say "a shape"
+
+kind Circle is a Shape
+    how to name_it
+        say "a circle"
+
+kind Square is a Shape
+    how to name_it
+        say "a square"
+
+remember shapes as empty list
+make Circle and call it c
+make Square and call it s
+add c to shapes
+add s to shapes
+for each shape in shapes
+    tell shape to name_it
+say c is a Circle
+say c is a Shape
+say c is a Square
+```
+
+## Exercise
+? Make a `Vehicle` with a name and an action `start`. Make a `Bike` that also says "Wear a helmet" when it starts.
+```plain
+kind Vehicle
+    has name
+    how to start
+        say my name + " starts"
+
+kind Bike is a Vehicle
+    how to start
+        tell parent to start
+        say "Wear a helmet"
+
+make Bike "Pulsar" and call it bike
+tell bike to start
+```
+
+= Chapter 18. Web pages
+@ Make a page with text, boxes and buttons, without writing HTML.
+
+Write `use web` at the top. When you run the program, your browser opens the page. Press Ctrl+C in that window to stop. If the browser does not open by itself, open the address the window shows.
+
+| Line | What it puts on the page |
+| `page "Title"` | the page itself; everything else is pushed in under it |
+| `heading "..."` | a big title |
+| `text "..."` | a paragraph |
+| `bullets mylist` | a bulleted list |
+| `input "Label" and call it name` | a box to type in |
+| `button "Label"` | a button, followed by `when clicked` |
+
+## A click counter
+```plain web
+use web
+
+remember clicks as 0
+
+page "Counter"
+    heading "Click counter"
+    text "Clicked " + clicks + " times"
+    input "Your name" and call it name
+    button "Greet me"
+        when clicked
+            change clicks to clicks + 1
+            say "Hello " + name
+```
+
+The page is drawn again after every click, so it always shows the newest values. `say` inside a button shows its words on the page.
+
+## A to-do list
+```plain web
+use web, list
+
+remember tasks as empty list
+
+page "To do"
+    heading "My tasks"
+    input "New task" and call it task
+    button "Add"
+        when clicked
+            if task is not ""
+                add task to tasks
+                change task to ""
+    bullets tasks
+    for each item in tasks
+        button "Done: " + item
+            when clicked
+                remove item from tasks
+```
+
+> The page works on your own computer only. Putting it on the internet is not possible yet.
+
+## Exercise
+? Make a page that asks for a number in a box and has a button that says its double.
+```plain web
+use web
+
+page "Double"
+    heading "Double it"
+    input "Number" and call it n
+    button "Double"
+        when clicked
+            if n is a number
+                say n * 2
+            otherwise
+                say "Type a number"
+```
+
+= Chapter 19. Packages of your own
+@ Put actions and kinds in a file and share them.
+
+A package is one `.plain` file. It teaches new words to any program that says `use` with its name. Make a folder called `packages` next to your program and save this in `packages/shapes.plain`:
+
+```plain file=packages/shapes.plain
+remember pi as 3.14
+
+how to circle_area radius
+    give back pi * radius * radius
+
+kind Square
+    has side
+    how to area
+        give back my side * my side
+```
+
+Then use it:
+
+```plain
+use shapes
+
+circle_area 2 and call it round
+say round
+make Square 5 and call it s
+tell s to area and call it flat
+say flat
+```
+
+At the left edge a package may only have `use`, `remember`, `how to` and `kind`. So nothing runs just because you use it.
+
+## Where Plain looks for packages
+1. The `packages` folder next to your program.
+2. The `packages` folder where Plain is installed. Packages there work from any folder.
+
+## Sharing
+To share a package, send its `.plain` file. To use a friend's package, put their file in your `packages` folder.
+
+> A package's words can read and save files when you call them. Read a stranger's package before you run it.
+
+## Exercise
+? Write a package with a word `cheer name`, and use it.
+```plain file=packages/cheer.plain
+how to cheer name
+    say "Well done, " + name + "!"
+```
+```plain
+use cheer
+
+cheer "Asha"
+```
+
+= Chapter 20. Making an .exe
+@ Turn a program into a file that runs on its own.
+
+`build` makes an `.exe` of your program. You can give that one file to someone who does not have Plain.
+
+```shell
+plain build first.plain
+.\first.exe
+```
+
+It works with every part of Plain, including the packages. If your program uses a package of your own, its words are carried inside the `.exe` too. Files your program saves are kept next to the `.exe`.
+
+> The `.exe` holds the text of your program, so do not put passwords in it. Windows or antivirus software may warn about an `.exe` that is new and not signed.
+
+## Exercise
+? Build your first program into an `.exe` and run it.
+```shell
+plain build first.plain
+.\first.exe
+```
+
+= Chapter 21. How Plain runs your program
+@ Know what happens when you press Enter, and the limits.
+
+## Machine code
+A processor only understands **machine code**: numbers that stand for very small steps. Plain reads your program and writes those steps itself, then the processor runs them.
+
+| Done directly by the processor | Done by code inside plain.exe |
+| sums and comparisons | text, lists and tables |
+| `remember`, `change` | `say` and `ask` |
+| `if`, `while`, `repeat`, `count` | actions, kinds, files, web pages |
+
+So a program that mostly counts and calculates runs a few times faster than it would line by line. You do not have to do anything for this.
+
+To run a program line by line instead, for example to compare the speed:
+
+```shell
+plain --no-machine first.plain
+```
+
+## Limits
+- Numbers must stay below 1,000,000,000,000,000. A longer number can be typed and said, but not used in maths.
+- An action may run inside itself about 1000 deep.
+- Very long loops that make text use more and more memory.
+
+## Exercise
+? Add the numbers from 1 to a million and say the total.
+```plain
+remember total as 0
+count i from 1 to 1000000
+    change total to total + i
+say total
+```
+
+= Chapter 22. Bigger projects
+@ Put everything together in complete programs.
+
+## Project 1: Report card
+Uses: kinds, lists, loops, decisions, the math package.
+
+```plain
+use list, math
+
+kind Student
+    has name, marks
+    how to average
+        give back average of my marks
+    how to grade
+        tell me to average and call it score
+        if score is at least 75
+            give back "A"
+        otherwise if score is at least 50
+            give back "B"
+        give back "C"
+
+remember students as empty list
+make Student "Asha", list of 91, 84, 77 and call it s
+add s to students
+make Student "Ravi", list of 55, 62, 48 and call it s
+add s to students
+
+for each student in students
+    tell student to average and call it score
+    tell student to grade and call it grade
+    say student's name + ": " + score rounded + " (grade " + grade + ")"
+```
+
+## Project 2: Library desk
+A menu that keeps running until you choose to leave.
+
+```plain answers=1|2|Godan|2|Godan|1|3
+use list
+
+kind Book
+    has title
+    has free as yes
+    how to lend
+        if not my free
+            fail with my title + " is already out"
+        change my free to no
+
+remember books as empty table
+make Book "Godan" and call it book
+put book for "Godan" in books
+make Book "Gitanjali" and call it book
+put book for "Gitanjali" in books
+
+while yes
+    ask "1 list, 2 borrow, 3 leave" and call it pick
+    choose pick
+        when 1
+            for each title in books
+                remember one as value for title in books
+                if one's free
+                    say title + ": free"
+                otherwise
+                    say title + ": out"
+        when 2
+            ask "Which book?" and call it wanted
+            try
+                tell value for wanted in books to lend
+                say "Enjoy " + wanted
+            if it fails and call it why
+                say why
+        when 3
+            stop
+say "Goodbye"
+```
+
+## Project 3: Marks book saved in a file
+```plain answers=Asha|88|Ravi|72|done
+use files, list
+
+remember rows as empty list
+while yes
+    ask "Name (or done)?" and call it name
+    if name is "done"
+        stop
+    ask "Marks?" and call it marks
+    add name + ": " + marks to rows
+
+save rows to "marks.txt"
+say "Saved " + length of rows + " rows"
+for each row in lines of "marks.txt"
+    say row
+```
+
+## Ideas to try next
+- A quiz that keeps score and saves the best score in a file.
+- A shop page with `use web` where buttons add items to a basket.
+- A `Player` kind with health, and a small battle game using random numbers.
+
+= Appendix A. Every sentence on one page
+| You write | What it does |
+| `note: ...` | a comment |
+| `use list, math` | loads packages (at the top) |
+| `say x` | shows x |
+| `ask "?" and call it n` | asks and keeps the answer |
+| `remember n as x` | keeps a value |
+| `change n to x` | updates a value |
+| `change pet's age to 4` | updates a part of a thing |
+| `if t` / `otherwise if t` / `otherwise` | decisions |
+| `choose x` / `when a, b` / `otherwise` | pick by value |
+| `repeat 3 times` | loop a set number of times |
+| `count i from 1 to 10 by 2` | loop with a number |
+| `while t` | loop while true |
+| `for each x in things` | loop over a list, table or text |
+| `stop` / `skip` | leave the loop / next round |
+| `how to word a, b` | teach an action |
+| `give back x` | return an answer |
+| `word 1, 2 and call it r` | use an action |
+| `try` / `if it fails and call it p` | handle problems |
+| `fail with "..."` | report a problem |
+| `kind Name` / `kind B is a A` | describe a kind of thing |
+| `has a, b` / `has c as 0` | parts (each `as` on its own line) |
+| `make Kind 1, 2 and call it x` | make a thing |
+| `tell x to word 1 and call it r` | use a thing's action |
+| `tell parent to word` | the parent's version |
+| `my part`, `me` | the acting thing |
+| `x's part` | a part of a thing |
+
+## Package words
+| Package | Words |
+| `list` | `empty list`, `list of`, `add`, `remove`, `sort`, `for each`, `has`, `item number _ of`, `length of`, `empty table`, `put _ for _ in`, `value for _ in`, `keys of` |
+| `math` | `total of`, `average of`, `smallest of`, `largest of`, `random number from _ to _`, `rounded` |
+| `text` | `in capitals`, `in small letters`, `length of`, `split by`, `joined with` |
+| `files` | `save _ to`, `lines of`, `contents of`, `exists` |
+| `time` | `wait _ seconds`, `today`, `current time` |
+| `web` | `page`, `heading`, `text`, `bullets`, `input`, `button`, `when clicked` |
+
+= Appendix B. Words you cannot use as names
+`and`, `or`, `not`, `is`, `plus`, `minus`, `times`, `divided`, `by`, `yes`, `no`, `remainder`, `between`, `say`, `ask`, `remember`, `change`, `if`, `otherwise`, `repeat`, `how`, `use`, `note`, `give`, `my`, `me`.
+
+It is also wise not to name things `while`, `count`, `choose`, `when`, `try`, `fail`, `stop`, `skip`, `kind`, `make` or `tell`, so your program stays easy to read.
+
+= Appendix C. Common problems
+| Plain says | What to do |
+| `plain` is not recognized | open a new window after installing |
+| I cannot open first.plain | open the window in the folder that has the file |
+| I don't know what 'x' is | `remember` it first, or put it in quotes if you meant the word |
+| I don't understand this line | check the spelling and the order of words |
+| This line is pushed in, but the line above does not start a block | remove the extra spaces |
+| To use 'for', add this line at the top: use list | add the `use` line |
+| You cannot divide by zero | check the number before dividing |
+| These two kinds of value do not work together | you mixed text and a number; check with `is a number` |
+| A Dog needs 2 value(s) | give `make` one value for each part without a starting value |
+| 'stop' only works inside a loop | move it inside a `repeat`, `count`, `while` or `for each` |
+| After a 'try' block, write 'if it fails' | every `try` needs its `if it fails` |

@@ -1,0 +1,11 @@
+note: Lesson 16 - Files
+use files, list
+
+remember shopping as list of "milk", "bread", "eggs"
+save shopping to "shopping.txt"
+
+if "shopping.txt" exists
+    say "Saved!"
+
+for each thing in lines of "shopping.txt"
+    say "- " + thing

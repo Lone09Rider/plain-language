@@ -1,0 +1,17 @@
+note: Lesson 6 - If, else if, else
+ask "Your marks out of 100?" and call it marks
+
+if marks is at least 75
+    say "Grade A"
+otherwise if marks is at least 40
+    say "You passed"
+otherwise
+    say "Try again"
+
+note: and, or, not
+if marks is between 90 and 100 and marks is not 95
+    say "Outstanding"
+if marks is less than 0 or marks is more than 100
+    say "That is not a real mark"
+if not marks remainder 2 is 0
+    say "Your mark is an odd number"
